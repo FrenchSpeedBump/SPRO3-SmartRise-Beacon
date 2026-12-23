@@ -28,14 +28,14 @@ set(PICO_BOARD pico_w CACHE STRING "Board type")
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
-project(SmartRise_POC C CXX ASM)
+project(SmartRise_Beacon C CXX ASM)
 
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(SmartRise_POC SmartRise_POC.cpp 
+add_executable(SmartRise_Beacon SmartRise_Beacon.cpp 
                 SmartRise.cpp
                 Beacon.cpp
                 HttpServer.cpp
@@ -44,15 +44,15 @@ add_executable(SmartRise_POC SmartRise_POC.cpp
                 storage/ConfigStorage.cpp
 )
 
-pico_set_program_name(SmartRise_POC "SmartRise_POC")
-pico_set_program_version(SmartRise_POC "0.1")
+pico_set_program_name(SmartRise_Beacon "SmartRise_Beacon")
+pico_set_program_version(SmartRise_Beacon "0.1")
 
 # Modify the below lines to enable/disable output over UART/USB
-pico_enable_stdio_uart(SmartRise_POC 1)
-pico_enable_stdio_usb(SmartRise_POC 0)
+pico_enable_stdio_uart(SmartRise_Beacon 1)
+pico_enable_stdio_usb(SmartRise_Beacon 0)
 
 # Add the standard library to the build
-target_link_libraries(SmartRise_POC
+target_link_libraries(SmartRise_Beacon
         pico_stdlib
         pico_btstack_ble
         pico_btstack_cyw43
@@ -60,15 +60,15 @@ target_link_libraries(SmartRise_POC
         hardware_i2c)
 
 # Add the standard include files to the build
-target_include_directories(SmartRise_POC PRIVATE
+target_include_directories(SmartRise_Beacon PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
         ${CMAKE_CURRENT_LIST_DIR}/oled
 )
 
 # Add any user requested libraries
-target_link_libraries(SmartRise_POC 
+target_link_libraries(SmartRise_Beacon 
         
         )
 
-pico_add_extra_outputs(SmartRise_POC)
+pico_add_extra_outputs(SmartRise_Beacon)
 
